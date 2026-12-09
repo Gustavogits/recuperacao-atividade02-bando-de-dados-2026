@@ -1,0 +1,41 @@
+CREATE TABLE pedidos (
+id_pedidos SERIAL PRIMARY KEY,
+nomePedidos VARCHAR(100) NOT NULL,
+valorPedidos VARCHAR(1000) NOT NULL
+);
+
+CREATE TABLE perfil (
+id_perfil SERIAL PRIMARY KEY,
+nomePerfil VARCHAR(100) NOT NULL,
+);
+
+CREATE TABLE cliente (
+id_cliente SERIAL PRIMARY KEY,
+nomeCliente VARCHAR(100) NOT NULL,
+id_pedidos INT NOT NULL REFERENCES pedidos(id_pedidos),
+id_perfil INT NOT NULL REFERENCES perfil (id_perfil) UNIQUE
+);
+
+CREATE TABLE produtos (
+id_produtos SERIAL PRIMARY KEY,
+nomeProdutos VARCHAR(100) NOT NULL,
+);
+
+CREATE TABLE categoria (
+id_categoria SERIAL PRIMARY KEY,
+nomeCategoria VARCHAR(100) NOT NULL,
+id_produtos INT NOT NULL REFERENCES produtos(id_produtos)
+);
+
+CREATE TABLE cadastroProdutos (
+id_cadastro SERIAL PRIMARY KEY,
+nomeDosProdutos VARCHAR(1000) NOT NULL,
+id_pedidos INT NOT NULL REFERENCES pedidos(id_pedidos)
+);
+
+CREATE TABLE pagamento (
+id_pagamento SERIAL PRIMARY KEY,
+formaDePagamento VARCHAR(100) NOT NULL,
+valorTotal VARCHAR(100) NOT NULL,
+id_pedidos INT NOT NULL REFERENCES pedidos(id_pedidos)
+);
